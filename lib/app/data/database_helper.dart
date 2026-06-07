@@ -72,6 +72,11 @@ class DatabaseHelper {
     );
   }
 
+  Future<int> deleteTask(int id) async {
+    final db = await database;
+    return await db.delete('tasks', where: 'id = ?', whereArgs: [id]);
+  }
+
   Future<int> insertTask(Map<String, dynamic> task) async {
     final db = await database;
     return await db.insert(

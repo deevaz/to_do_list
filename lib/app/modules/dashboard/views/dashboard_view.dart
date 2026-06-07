@@ -37,7 +37,7 @@ class DashboardView extends GetView<DashboardController> {
               formattedDate,
               style: AppFonts.mdRegular.copyWith(color: Colors.grey),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 40),
             Obx(
               () => Row(
                 children: [

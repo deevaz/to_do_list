@@ -19,6 +19,19 @@ class TaskListView extends GetView<TaskListController> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         onTap: () =>
             controller.toggleTaskCompletion(task.id, isCompleted ? 0 : 1),
+        onLongPress: () => Get.defaultDialog(
+          title: 'Hapus Tugas',
+          middleText: 'Apakah Anda yakin ingin menghapus tugas ini?',
+          textCancel: 'Batal',
+          textConfirm: 'Hapus',
+          confirmTextColor: Colors.white,
+          buttonColor: AppStyle.danger,
+          onConfirm: () async {
+            await controller.dbHelper.deleteTask(task.id!);
+            controller.fetchTasks();
+            Get.back();
+          },
+        ),
         leading: Checkbox(
           value: isCompleted,
           activeColor: AppStyle.primary,
